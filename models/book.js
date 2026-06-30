@@ -1,15 +1,28 @@
-const { DataTypes } = require('sequelize');
-const dbConnection = require('../db')
+const { DataTypes } = require('sequelize')
+const db = require('../db')
 
-// TODO: Workshop Part 2: add one key per field below, each set to a DataTypes type
-// (and allowNull/defaultValue where noted). id is created automatically.
-//   title          STRING   required
-//   author         STRING   required
-//   genre          STRING
-//   publishedYear  INTEGER
-//   available      BOOLEAN  defaults to true
-const Book = dbConnection.define('book', {
-
+// A model is a JavaScript class that maps to a database table.
+// db.define() takes the model name and an object describing each column.
+// Sequelize adds id (auto-incrementing primary key), createdAt, and updatedAt automatically.
+const Book = db.define('book', {
+  title: {
+    type: DataTypes.STRING,
+    allowNull: false, // the database will reject a row with no title
+  },
+  author: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  genre: {
+    type: DataTypes.STRING, // optional — no allowNull constraint
+  },
+  publishedYear: {
+    type: DataTypes.INTEGER,
+  },
+  available: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: true, // new rows get available = true unless told otherwise
+  },
 })
 
 module.exports = Book
